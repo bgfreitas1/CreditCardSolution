@@ -1,6 +1,3 @@
 <Solution>
-  <Project Path="../CreditCard.Application2/CreditCard.Application.csproj" />
-  <Project Path="../CreditCard.Domain2/CreditCard.Domain.csproj" />
-  <Project Path="../CreditCard.Infrastructure2/CreditCard.Infrastructure.csproj" />
   <Project Path="CreditCardSolution.API.csproj" />
 </Solution>

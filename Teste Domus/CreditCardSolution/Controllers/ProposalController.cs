@@ -1,5 +1,6 @@
-using CreditCard.Application.DTOs;
-using CreditCard.Application.Services;
+using CreditCardSolution.API.CreditCard.Application.DTOs;
+using CreditCardSolution.API.CreditCard.Application.Services;
+using CreditCardSolution.API.CreditCard.Domain.Rules;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CreditCard.API.Controllers;
@@ -23,13 +24,27 @@ public class ProposalController : ControllerBase
     [ProducesResponseType(401)]
     public async Task<IActionResult> Create([FromBody] CreateProposalRequest request)
     {
+        if (BenefitEligibilityRule.HasConflict(request.Benefits))
+        {
+            var message = "Invalid benefit combination: Cashback and Points cannot be used together.";
+
+            _logger.LogInformation(message);
+            return BadRequest(message);
+        }
+
+        if (!ValidationCpf.Validar(request.CPF))
+        {
+            _logger.LogInformation("CPF invalid: {proposalId}", request.CPF);
+            return BadRequest("CPF invalid.");
+        }
+
         _logger.LogInformation("Creating new Proposal: {proposalId}", request.CPF);
-        var maskedCpf = $"{request.CPF[..3]}******{request.CPF[^2..]}";
-        var result = await _service.CreateAsync(request);
+        
+        var result = await _service.CreateCreditCardProposal(request);
 
         if (result == null)
         {
-            _logger.LogError("Failed to create new Proposal with cpf {cpf}", maskedCpf);
+            _logger.LogError("Failed to create new Proposal with name {name}", request.CustomerName);
             return NotFound();
         }
 

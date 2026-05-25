@@ -1,0 +1,6 @@
+@CreditCardSolution_HostAddress = http://localhost:5126
+
+GET {{CreditCardSolution_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/1 - API/">
+    <Project Path="CleanArchitecture.API/CleanArchitecture.API.csproj" />
+  </Folder>
+  <Folder Name="/2 - Application/">
+    <Project Path="CleanArchitecture.Application/CleanArchitecture.Application.csproj" />
+  </Folder>
+  <Folder Name="/3 - Domain/">
+    <Project Path="CleanArchitecture.Domain/CleanArchitecture.Domain.csproj" />
+    <Project Path="CleanArchitecture.DomainServices/CleanArchitecture.DomainServices.csproj" />
+  </Folder>
+  <Folder Name="/4 - Infra/">
+    <Project Path="CleanArchitecture.InfraStructure/CleanArchitecture.InfraStructure.csproj" />
+  </Folder>
+</Solution>
